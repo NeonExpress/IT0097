@@ -1,35 +1,27 @@
 import UIKit
 import CoreData
- 
-class NotesViewController: UIViewController,
-                           UICollectionViewDataSource,
-                           UICollectionViewDelegateFlowLayout {
- 
-    // MARK: - Properties
+
+class NotesViewController: UIViewController, UICollectionViewDataSource, UICollectionViewDelegateFlowLayout {
     var subject: Subject?
- 
     private var notes: [Note] = []
     private let context = CoreDataStack.shared.context
- 
-    private let columns: CGFloat = 2    // number of cells per row
-    private let spacing: CGFloat = 12   // gap between cells and around the grid
- 
+    private let columns: CGFloat = 2
+    private let spacing: CGFloat = 12
+
     @IBOutlet weak var collectionView: UICollectionView!
- 
-    // MARK: - View life cycle
+
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Notes"
         collectionView.dataSource = self
         collectionView.delegate = self
     }
- 
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         loadNotes()
     }
- 
-    // MARK: - Core Data
+
     private func loadNotes() {
         guard let subject = subject else { return }
         let request: NSFetchRequest<Note> = Note.fetchRequest()
@@ -45,60 +37,51 @@ class NotesViewController: UIViewController,
             ? emptyStateLabel("No notes yet.\nTap + to add one.") : nil
         collectionView.reloadData()
     }
- 
-    // MARK: - Actions
+
     @IBAction func addNoteTapped(_ sender: UIBarButtonItem) {
         performSegue(withIdentifier: "ShowNoteFormSegue", sender: nil)
     }
- 
-    // MARK: - UICollectionViewDataSource
-    func collectionView(_ collectionView: UICollectionView,
-                        numberOfItemsInSection section: Int) -> Int {
+
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return notes.count
     }
- 
-    func collectionView(_ collectionView: UICollectionView,
-                        cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        guard let cell = collectionView.dequeueReusableCell(
-                withReuseIdentifier: "NoteCell", for: indexPath) as? NoteCell else {
-            return UICollectionViewCell()
-        }
+
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "NoteCell", for: indexPath) as! NoteCell
         cell.configure(with: notes[indexPath.item])
         return cell
     }
- 
-    // MARK: - UICollectionViewDelegate
-    func collectionView(_ collectionView: UICollectionView,
-                        didSelectItemAt indexPath: IndexPath) {
-        performSegue(withIdentifier: "ShowNoteDetailSegue",
-                     sender: notes[indexPath.item])
+
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        performSegue(withIdentifier: "ShowNoteDetailSegue", sender: notes[indexPath.item])
     }
- 
-    // MARK: - UICollectionViewDelegateFlowLayout (grid size and spacing)
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        sizeForItemAt indexPath: IndexPath) -> CGSize {
-        // Total width minus all gaps, divided equally between the columns.
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
         let totalSpacing = spacing * (columns + 1)
-        let width = floor((collectionView.bounds.width - totalSpacing) / columns)
-        return CGSize(width: width, height: width + 40)   // square photo + label area
+        let width = max(1, floor((collectionView.bounds.width - totalSpacing) / columns))
+        return CGSize(width: width, height: width + 40)
     }
- 
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        insetForSectionAt section: Int) -> UIEdgeInsets {
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
         return UIEdgeInsets(top: spacing, left: spacing, bottom: spacing, right: spacing)
     }
- 
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        minimumLineSpacingForSectionAt section: Int) -> CGFloat {
-        return spacing
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat { spacing }
+
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat { spacing }
+    // Pass the current subject to the note form.
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        switch segue.identifier {
+        case "ShowNoteFormSegue":
+            guard let destination = segue.destination as? NoteFormViewController else { return }
+            destination.subject = subject
+        case "ShowNoteDetailSegue":
+            guard let destination = segue.destination as? NoteDetailViewController,
+                  let note = sender as? Note else { return }
+            destination.note = note
+        default:
+            break
+        }
     }
- 
-    func collectionView(_ collectionView: UICollectionView,
-                        layout collectionViewLayout: UICollectionViewLayout,
-                        minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
-        return spacing
-    }
+
 }
