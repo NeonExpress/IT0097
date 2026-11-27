@@ -33,6 +33,7 @@ class NoteDetailViewController: UIViewController {
         let deleteAction = UIAlertAction(title: "Delete", style: .destructive) {
             [weak self] _ in
             guard let self = self, let note = self.note else { return }
+            // Delete the Core Data object only after the user confirms the destructive action.
             CoreDataStack.shared.context.delete(note)
             CoreDataStack.shared.save()
             self.navigationController?.popViewController(animated: true)

@@ -26,6 +26,7 @@ class TasksViewController: UITableViewController {
         guard let subject = subject else { return }
         let request: NSFetchRequest<TaskItem> = TaskItem.fetchRequest()
         // Only the tasks that belong to THIS subject.
+        // Filter by the selected Subject so tasks from other subjects never appear here.
         request.predicate = NSPredicate(format: "subject == %@", subject)
         // Unfinished tasks first, then the earliest due date first.
         request.sortDescriptors = [

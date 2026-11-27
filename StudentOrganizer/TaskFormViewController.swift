@@ -55,6 +55,7 @@ class TaskFormViewController: UIViewController {
         }
  
         // Reuse the task being edited, or create a brand-new one.
+        // Reuse an existing managed object when editing; create one only in add mode.
         let task = taskToEdit ?? TaskItem(context: CoreDataStack.shared.context)
         task.title = taskTitle
         task.details = detailsTextField.text

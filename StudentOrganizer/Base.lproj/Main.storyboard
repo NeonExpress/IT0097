@@ -182,7 +182,7 @@
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
                                     </label>
-                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="VbA-V5-aUW">
+                                    <datePicker contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="VbA-V5-aUW">
                                         <rect key="frame" x="0.0" y="189" width="353" height="50"/>
                                     </datePicker>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Priority" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GeM-wT-akM">
@@ -201,8 +201,8 @@
                                     </segmentedControl>
                                 </subviews>
                             </stackView>
-                            <stackView opaque="NO" contentMode="scaleToFill" fixedFrame="YES" spacing="208" translatesAutoresizingMaskIntoConstraints="NO" id="oG6-gM-7mu">
-                                <rect key="frame" x="20" y="561" width="353" height="28"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" spacing="208" translatesAutoresizingMaskIntoConstraints="NO" id="oG6-gM-7mu">
+                                <rect key="frame" x="20" y="526.33333333333337" width="353" height="28"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Completed" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OQG-Ia-t9L">
                                         <rect key="frame" x="0.0" y="0.0" width="84" height="28"/>
@@ -219,9 +219,12 @@
                         <viewLayoutGuide key="safeArea" id="hrr-wt-Xaj"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="oG6-gM-7mu" firstAttribute="leading" secondItem="hrr-wt-Xaj" secondAttribute="leading" constant="20" id="1VB-P2-dOu"/>
                             <constraint firstItem="VbM-FW-sGU" firstAttribute="leading" secondItem="hrr-wt-Xaj" secondAttribute="leading" constant="20" id="53T-VB-kPw"/>
                             <constraint firstItem="hrr-wt-Xaj" firstAttribute="trailing" secondItem="VbM-FW-sGU" secondAttribute="trailing" constant="20" id="Aon-QJ-pKU"/>
+                            <constraint firstItem="oG6-gM-7mu" firstAttribute="top" secondItem="VbM-FW-sGU" secondAttribute="bottom" constant="20" id="SNz-Ts-x0e"/>
                             <constraint firstItem="VbM-FW-sGU" firstAttribute="top" secondItem="hrr-wt-Xaj" secondAttribute="top" constant="20" id="fTu-TY-PzJ"/>
+                            <constraint firstItem="hrr-wt-Xaj" firstAttribute="trailing" secondItem="oG6-gM-7mu" secondAttribute="trailing" constant="20" id="yP6-Gb-gEC"/>
                         </constraints>
                     </view>
                     <toolbarItems/>
@@ -320,7 +323,7 @@
                     </navigationItem>
                     <connections>
                         <outlet property="collectionView" destination="Z6d-bN-H7Z" id="yiP-r6-Zqj"/>
-                        <segue destination="cz9-sd-7jq" kind="show" id="Rcc-eq-miP"/>
+                        <segue destination="cz9-sd-7jq" kind="show" identifier="ShowNoteFormSegue" id="Rcc-eq-miP"/>
                         <segue destination="pV0-bl-dGG" kind="show" identifier="ShowNoteDetailSegue" id="APJ-Rn-qyV"/>
                     </connections>
                 </viewController>
@@ -341,7 +344,10 @@
                                 <subviews>
                                     <label contentMode="left" text="Note" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="abB-ft-zGP">
                                         <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
                                     </label>
                                     <textView contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="ekO-jN-mv0">
                                         <rect key="frame" x="0.0" y="32.333333333333343" width="353" height="150"/>
@@ -353,7 +359,10 @@
                                     </textView>
                                     <label contentMode="left" text="Photo (optional)" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="awJ-k9-3p7">
                                         <rect key="frame" x="0.0" y="194.33333333333331" width="353" height="20.333333333333343"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
+                                        <nil key="textColor"/>
+                                        <color key="highlightedColor" systemColor="labelColor"/>
                                     </label>
                                     <imageView contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="bCh-Wv-gvv">
                                         <rect key="frame" x="0.0" y="226.66666666666669" width="353" height="200"/>
@@ -363,6 +372,7 @@
                                     </imageView>
                                     <button contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Jj8-yr-PzN">
                                         <rect key="frame" x="0.0" y="438.66666666666663" width="353" height="30"/>
+                                        <state key="normal" title="Choose Photo"/>
                                         <connections>
                                             <action selector="choosePhotoTapped:" destination="cz9-sd-7jq" eventType="touchUpInside" id="cWR-Fs-nLw"/>
                                         </connections>
@@ -402,8 +412,8 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <stackView contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="tg5-YZ-JCw">
-                                <rect key="frame" x="20" y="192" width="353" height="402"/>
+                            <stackView contentMode="scaleToFill" misplaced="YES" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="tg5-YZ-JCw">
+                                <rect key="frame" x="20" y="207" width="353" height="402"/>
                                 <subviews>
                                     <imageView contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="cK2-0q-oR8">
                                         <rect key="frame" x="0.0" y="0.0" width="353" height="300"/>
@@ -413,15 +423,18 @@
                                     </imageView>
                                     <label contentMode="left" text="Date" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="o2J-qL-9NP">
                                         <rect key="frame" x="0.0" y="312" width="353" height="15.666666666666686"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                     </label>
                                     <label contentMode="left" text="Note text" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="bgi-U6-2Ib">
                                         <rect key="frame" x="0.0" y="339.66666666666663" width="353" height="20.333333333333314"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" style="UICTFontTextStyleBody"/>
                                     </label>
                                     <button contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JsZ-r8-7Ls">
                                         <rect key="frame" x="0.0" y="372" width="353" height="30"/>
                                         <color key="tintColor" systemColor="systemRedColor"/>
+                                        <state key="normal" title="Delete"/>
                                         <connections>
                                             <action selector="deleteTapped:" destination="pV0-bl-dGG" eventType="touchUpInside" id="vip-Rm-oiK"/>
                                         </connections>
@@ -450,6 +463,9 @@
         </scene>
     </scenes>
     <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
